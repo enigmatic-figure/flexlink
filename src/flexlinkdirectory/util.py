@@ -243,7 +243,8 @@ def supports_hardlinks(path: Path) -> bool:
 
 def is_regular_file(path: Path, *, follow_symlinks: bool = False) -> bool:
     try:
-        stat_result = path.stat(follow_symlinks=follow_symlinks)
+        stat_func = os.stat if follow_symlinks else os.lstat
+        stat_result = stat_func(path)
     except (FileNotFoundError, OSError):
         return False
     return _stat.S_ISREG(stat_result.st_mode)
@@ -251,7 +252,7 @@ def is_regular_file(path: Path, *, follow_symlinks: bool = False) -> bool:
 
 def current_link_count(path: Path) -> int:
     try:
-        return path.stat(follow_symlinks=False).st_nlink
+        return os.lstat(path).st_nlink
     except FileNotFoundError:
         return 0
 
