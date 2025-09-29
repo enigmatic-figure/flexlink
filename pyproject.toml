@@ -1,0 +1,68 @@
+[project]
+name = "flexlinkdirectory"
+version = "0.2.0"
+description = "Hardlink-based directory mirroring and watchdog sync (no deletes)."
+readme = "README.md"
+authors = [{ name = "Finn" }]
+license = { file = "LICENSE" }
+keywords = ["hardlink", "sync", "backup", "filesystem", "watchdog"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Filesystems",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "typer>=0.12",
+    "rich>=13",
+    "watchdog>=4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pyinstaller>=6; sys_platform == 'win32'",
+    "ruff>=0.6",
+]
+
+[project.urls]
+Homepage = "https://github.com/enigmatic-figure/flexlink"
+Documentation = "https://github.com/enigmatic-figure/flexlink#readme"
+Issues = "https://github.com/enigmatic-figure/flexlink/issues"
+"Changelog" = "https://github.com/enigmatic-figure/flexlink/releases"
+
+[project.scripts]
+flexlinkdirectory = "flexlinkdirectory.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flexlinkdirectory"]
+artifacts = ["src/flexlinkdirectory/py.typed"]
+exclude = ["tests"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CONTRIBUTING.md", "SECURITY.md", "pyproject.toml"]
+
+[tool.typer]
+color = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra"
+testpaths = ["tests"]
+pythonpath = ["src"]
