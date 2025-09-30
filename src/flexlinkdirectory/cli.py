@@ -69,10 +69,10 @@ def _confirm(prompt: str, assume_yes: bool) -> bool:
 
 @app.command()
 def create(
+    ctx: typer.Context,
     source: Path = typer.Argument(..., exists=True, dir_okay=True, file_okay=False),
     dest: Path = typer.Argument(..., dir_okay=True, file_okay=False),
 ) -> None:
-    ctx = typer.get_current_context()
     dry_run: bool = ctx.obj["dry_run"]
     yes: bool = ctx.obj["yes"]
     preserve_symlinks: bool = ctx.obj["preserve_symlinks"]
@@ -130,10 +130,10 @@ def create(
 
 @app.command()
 def sync(
+    ctx: typer.Context,
     source: Path = typer.Argument(..., exists=True, dir_okay=True, file_okay=False),
     dest: Path = typer.Argument(..., dir_okay=True, file_okay=False),
 ) -> None:
-    ctx = typer.get_current_context()
     dry_run: bool = ctx.obj["dry_run"]
     yes: bool = ctx.obj["yes"]
     preserve_symlinks: bool = ctx.obj["preserve_symlinks"]
@@ -186,10 +186,10 @@ def sync(
 
 @app.command()
 def watchdog(
+    ctx: typer.Context,
     source: Path = typer.Argument(..., exists=True, dir_okay=True, file_okay=False),
     dest: Path = typer.Argument(..., dir_okay=True, file_okay=False),
 ) -> None:
-    ctx = typer.get_current_context()
     dry_run: bool = ctx.obj["dry_run"]
     preserve_symlinks: bool = ctx.obj["preserve_symlinks"]
     parity_override: Optional[Path] = ctx.obj["parity_dir"]
